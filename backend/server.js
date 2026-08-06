@@ -203,11 +203,15 @@ app.use((error, req, res, next) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log('=================================');
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📍 Visit: http://localhost:${PORT}`);
-  console.log(`🔑 Gemini API: ${process.env.GEMINI_API_KEY ? 'Configured ✓' : 'NOT CONFIGURED ✗'}`);
-  console.log('=================================');
-});
+// Start server (only if run directly for local development)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('=================================');
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📍 Visit: http://localhost:${PORT}`);
+    console.log(`🔑 Gemini API: ${process.env.GEMINI_API_KEY ? 'Configured ✓' : 'NOT CONFIGURED ✗'}`);
+    console.log('=================================');
+  });
+}
+
+module.exports = app;
