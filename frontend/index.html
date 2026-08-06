@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨Color Theme Extractor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🎨</span>
+                <span class="brand-text">Color Theme AI</span>
+            </div>
+            <div class="nav-badge">
+                <span>Starn Agency</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="hero">
+            <h1 class="hero-title">AI Color Theme Extractor</h1>
+            <p class="hero-subtitle">Upload any logo or image, and let AI extract a beautiful, usable color theme with
+                full color scales</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="card upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <h3 class="upload-title">Drop your image here</h3>
+                            <p class="upload-subtitle">or click to browse</p>
+                            <p class="upload-formats">Supports: PNG, JPG, GIF, SVG, WebP (Max 10MB)</p>
+                            <button class="btn btn-outline" id="uploadBtn">
+                                <span>📁</span> Choose File
+                            </button>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <div class="preview-wrapper">
+                            <img id="imagePreview" src="" alt="Preview" class="preview-image">
+                            <button class="btn-remove" id="removeImage" title="Remove image">✕</button>
+                        </div>
+                        <div class="image-info" id="imageInfo"></div>
+                    </div>
+
+                    <!-- Extract Button -->
+                    <button class="btn btn-primary btn-extract" id="extractBtn" disabled>
+                        <span class="btn-content">
+                            <span class="btn-icon">🔍</span>
+                            <span class="btn-text">Extract Theme</span>
+                        </span>
+                        <span class="btn-loader" style="display: none;">
+                            <span class="spinner"></span>
+                            <span>Analyzing with AI...</span>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+
+                <!-- Theme Header -->
+                <div class="card theme-header-card">
+                    <div class="theme-info">
+                        <h2 id="themeName" class="theme-name"></h2>
+                        <p id="themeDescription" class="theme-description"></p>
+                    </div>
+                    <div class="theme-base-colors" id="themeBaseColors"></div>
+                </div>
+
+                <!-- Color Scales -->
+                <div class="scales-container" id="scalesContainer"></div>
+
+                <!-- Theme Preview -->
+                <div class="card preview-card">
+                    <h3 class="card-title">🎯 Live Theme Preview</h3>
+                    <div class="preview-components">
+                        <div class="preview-header">
+                            <div class="preview-nav">
+                                <div class="nav-item"></div>
+                                <div class="nav-item"></div>
+                                <div class="nav-item"></div>
+                            </div>
+                        </div>
+                        <div class="preview-body">
+                            <div class="preview-content">
+                                <h4>Sample Heading</h4>
+                                <p>This preview shows how your extracted colors look in real UI components.</p>
+                                <div class="preview-buttons">
+                                    <button class="preview-btn preview-btn-primary">Primary Button</button>
+                                    <button class="preview-btn preview-btn-secondary">Secondary Button</button>
+                                    <button class="preview-btn preview-btn-accent">Accent Button</button>
+                                </div>
+                                <div class="preview-card-sample">
+                                    <div class="card-header">Card Component</div>
+                                    <div class="card-body">
+                                        <p>Content with your color theme applied</p>
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ by STARN Agency | Color Theme Extractor 2026</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

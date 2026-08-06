@@ -1,0 +1,6 @@
+{
+  "js/ts.validate.enabled": true,
+  "files.associations": {
+    "*.js": "javascript"
+  }
+}
